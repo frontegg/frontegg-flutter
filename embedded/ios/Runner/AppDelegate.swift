@@ -82,8 +82,8 @@ import FronteggSwift
             let forceNetworkPathOffline = args["forceNetworkPathOffline"] as? Bool ?? false
             NSLog("[E2E] initializeForE2E: baseUrl=%@, resetState=%d", baseUrl, resetState ? 1 : 0)
             Task { @MainActor in
-#if PATROL_ENABLED
-                NSLog("[E2E] test mode active")
+#if DEBUG
+                NSLog("[E2E] SDK testing helpers available")
                 if resetState {
                     await FronteggApp.shared.resetForTesting(baseUrlOverride: baseUrl)
                     NSLog("[E2E] resetForTesting done")
@@ -97,7 +97,7 @@ import FronteggSwift
                     FronteggApp.shared.configureTestingOfflineMode(offline.boolValue)
                 }
 #else
-                NSLog("[E2E] test mode NOT active")
+                NSLog("[E2E] SDK testing helpers NOT available in this build configuration")
 #endif
                 FronteggApp.shared.shouldPromptSocialLoginConsent = false
                 NSLog("[E2E] pre-manualInit embeddedMode=%d, baseUrl=%@", FronteggApp.shared.auth.embeddedMode ? 1 : 0, FronteggApp.shared.baseUrl)
