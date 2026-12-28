@@ -10,13 +10,10 @@ import FronteggSwift
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
     ) -> Bool {
-#if DEBUG
+#if PATROL_ENABLED
         // Tell FronteggSwift this is an E2E test build so it allows the embedded
         // WebView to navigate to the localhost mock server (FronteggRuntime.isTesting).
         setenv("frontegg-testing", "true", 1)
-        let viaC = String(cString: getenv("frontegg-testing") ?? "<nil>")
-        let viaProcessInfo = ProcessInfo.processInfo.environment["frontegg-testing"] ?? "<nil>"
-        NSLog("[E2E] env via getenv=%@, via ProcessInfo=%@", viaC, viaProcessInfo)
 #endif
 
         GeneratedPluginRegistrant.register(with: self)
@@ -85,8 +82,8 @@ import FronteggSwift
             let forceNetworkPathOffline = args["forceNetworkPathOffline"] as? Bool ?? false
             NSLog("[E2E] initializeForE2E: baseUrl=%@, resetState=%d", baseUrl, resetState ? 1 : 0)
             Task { @MainActor in
-#if DEBUG
-                NSLog("[E2E] DEBUG block active")
+#if PATROL_ENABLED
+                NSLog("[E2E] test mode active")
                 if resetState {
                     await FronteggApp.shared.resetForTesting(baseUrlOverride: baseUrl)
                     NSLog("[E2E] resetForTesting done")
@@ -100,7 +97,7 @@ import FronteggSwift
                     FronteggApp.shared.configureTestingOfflineMode(offline.boolValue)
                 }
 #else
-                NSLog("[E2E] DEBUG block NOT active")
+                NSLog("[E2E] test mode NOT active")
 #endif
                 FronteggApp.shared.shouldPromptSocialLoginConsent = false
                 NSLog("[E2E] pre-manualInit embeddedMode=%d, baseUrl=%@", FronteggApp.shared.auth.embeddedMode ? 1 : 0, FronteggApp.shared.baseUrl)
