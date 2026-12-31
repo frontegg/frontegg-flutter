@@ -1,3 +1,31 @@
+## v1.0.57
+Removes the workflow that starts E2E runs in a separate repository, and makes the iOS E2E suite run only against its mock server.
+
+- Remove `e2e-tests.yml`. The SDK's E2E coverage is the mock-server suite in the Demo Embedded E2E workflow.
+- Start the embedded demo in the SDK's test mode for E2E builds. The code that enabled it was never compiled, so on iOS the app first connected to the demo tenant and the tests passed only while that tenant was reachable.
+- Add `FronteggTest.plist` to the embedded demo, so an E2E build contacts nothing until the mock server is ready.
+
+No SDK code changes. Normal builds of the demo app behave as before.
+
+## Test plan
+
+- [x] All workflow files parse, and nothing references the removed file
+- [x] No required status check on `master` depends on the removed workflow
+- [x] The iOS E2E suite fails locally without the test mode change, and all four tests in the CI matrix pass with it
+- [ ] Demo Embedded E2E passes on this PR
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+Use placeholder values instead of fixed tokens in the embedded demo app's request-authorize example.
+
+To try that button, replace the placeholders with tokens from your own environment. The plugin and the E2E test mode are unchanged.
+
+## Test plan
+
+- [x] The changed file passes flutter analyze and dart format
+- [ ] E2E checks pass on this PR
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
 ## v1.0.56
 - Bump native SDKs to Android `1.3.45` / iOS `1.3.27`.
 - Fixed: on Android, users are no longer signed out when a token refresh is rate-limited (HTTP 429) or times out (408). The SDK keeps the session and retries the refresh with backoff.
