@@ -145,9 +145,8 @@ class Body extends StatelessWidget {
                       child: const Text('Request Authorized With Tokens'),
                       onPressed: () async {
                         final user = await frontegg.requestAuthorize(
-                          refreshToken: 'd6da8424-3205-4dec-9ba9-eb1299dda314',
-                          deviceTokenCookie:
-                              'ef5b2160-5b84-4ad9-afc2-e9beafacc778',
+                          refreshToken: 'YOUR_REFRESH_TOKEN',
+                          deviceTokenCookie: 'YOUR_DEVICE_TOKEN',
                         );
                         debugPrint(
                           'Request Authorized With Tokens Finished, Result = $user',
